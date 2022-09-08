@@ -9,11 +9,10 @@ use Symfony\Component\Routing\Annotation\Route;
 class ContactController extends AbstractController
 {
     /**
-     * @Route("/contacts", name="contacts")
+     * @Route("/contacts", name="app_contacts")
      */
-    public function listeContacts(): Response
+    public function listeContact(): Response
     {
         return $this->render('contact/listeContacts.html.twig');
     }
 }
-
