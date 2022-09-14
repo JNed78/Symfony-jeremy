@@ -13,7 +13,7 @@ class ContactController extends AbstractController
     /**
      * @Route("/contacts", name="contacts", methods={"GET"})
      */
-    public function listeContact(ContactRepository $repo): Response
+    public function listeContacts(ContactRepository $repo): Response
     {
         $Contacts=$repo->findAll();
         return $this->render('contact/listeContacts.html.twig', [
@@ -24,11 +24,10 @@ class ContactController extends AbstractController
       /**
      * @Route("/contact/{id}", name="ficheContact", methods={"GET"})
      */
-    public function ficheContact($id, ContactRepository $repo): Response
+    public function ficheContact(Contact $contact): Response
     {
-        $Contact=$repo->find($id);
         return $this->render('contact/ficheContact.html.twig', [
-            'leContact' => $Contact
+            'leContact' => $contact
         ]);
     }
 }
